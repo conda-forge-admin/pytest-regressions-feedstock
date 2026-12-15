@@ -1,6 +1,5 @@
 {% set name = "pytest-regressions" %}
 {% set version = "3.0.0" %}
-{% set python_min = "3.10" %}
 
 package:
   name: {{ name|lower }}
@@ -19,11 +18,11 @@ requirements:
   host:
     - pip
     - python {{ python_min }}
-    - setuptools
-    - setuptools_scm
+    - setuptools >=77
+    - setuptools_scm >=8
 
   run:
-    - pytest >=6.2.0
+    - pytest >=7
     - pytest-datadir >=1.7.0
     - python >={{ python_min }}
     - pyyaml
