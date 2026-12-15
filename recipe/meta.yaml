@@ -1,6 +1,5 @@
 {% set name = "pytest-regressions" %}
-{% set version = "2.11.0" %}
-{% set python_min = "3.10" %}
+{% set version = "3.0.0" %}
 
 package:
   name: {{ name|lower }}
@@ -8,7 +7,7 @@ package:
 
 source:
   url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/{{ name.replace('-', '_') }}-{{ version }}.tar.gz
-  sha256: d4a86092f979eb25d2403c51b2b61039781c4c7c7a364a56b9fa838872a650f7
+  sha256: c831742322990eb3f9a7bc7e68699dd0892fe1af819d80e9d398ca1b468c62ff
 
 build:
   noarch: python
@@ -19,11 +18,11 @@ requirements:
   host:
     - pip
     - python {{ python_min }}
-    - setuptools
-    - setuptools_scm
+    - setuptools >=77
+    - setuptools_scm >=8
 
   run:
-    - pytest >=6.2.0
+    - pytest >=7
     - pytest-datadir >=1.7.0
     - python >={{ python_min }}
     - pyyaml
